@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Pages · PHC1125</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --ink: #1c1915;
+    --muted: #6b645c;
+    --line: #e2dbd0;
+    --card: #fffcf7;
+    --accent: #8c3a2f;
+    --accent-soft: #f3e4df;
+    --chip: #efeae2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  header, main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { padding-top: 48px; padding-bottom: 8px; }
+  .kicker {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  h1 { font-weight: 500; font-size: 42px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .lede { max-width: 62ch; color: var(--muted); margin: 0 0 22px; font-size: 18px; }
+  .bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    position: sticky; top: 0; background: rgba(244,241,234,0.94);
+    backdrop-filter: blur(8px); padding: 12px 0 14px; z-index: 2;
+    border-bottom: 1px solid var(--line);
+  }
+  input[type="search"] {
+    flex: 1 1 240px; min-width: 200px;
+    font: 15px/1.2 ui-sans-serif, system-ui, sans-serif;
+    border: 1px solid var(--line); background: var(--card);
+    border-radius: 999px; padding: 10px 16px; color: var(--ink);
+  }
+  input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  button.chip {
+    font: 13px/1 ui-sans-serif, system-ui, sans-serif;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 999px; padding: 8px 12px; cursor: pointer;
+  }
+  button.chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .count {
+    font: 13px ui-sans-serif, system-ui, sans-serif; color: var(--muted); margin-left: auto;
+  }
+  section { padding: 28px 0 8px; }
+  h2 {
+    font-weight: 500; font-size: 22px; margin: 0 0 12px;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  article {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; min-height: 132px;
+  }
+  article h3 { margin: 0; font-size: 17px; font-weight: 600; font-family: ui-sans-serif, system-ui, sans-serif; }
+  article p { margin: 0; color: var(--muted); font-size: 14.5px; flex: 1; }
+  .meta { display: flex; gap: 12px; font: 13px ui-sans-serif, system-ui, sans-serif; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+  .flag {
+    font: 11px ui-sans-serif, system-ui, sans-serif;
+    background: var(--accent-soft); color: var(--accent);
+    border-radius: 999px; padding: 2px 8px; align-self: flex-start;
+  }
+  footer {
+    max-width: 1080px; margin: 28px auto 48px; padding: 0 24px;
+    color: var(--muted); font: 13px ui-sans-serif, system-ui, sans-serif;
+  }
+  .empty { display: none; color: var(--muted); padding: 24px 0; }
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">PHC1125 · GitHub Pages</p>
+  <h1>Live Pages</h1>
+  <p class="lede">An index of repositories on this account that currently have GitHub Pages enabled. Counts were taken from the Pages API on 22 December 2026.</p>
+</header>
+<main>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search name or description" aria-label="Search pages">
+    <div class="filters" id="filters"></div>
+    <span class="count" id="count"></span>
+  </div>
+  <p class="empty" id="empty">No pages match that search.</p>
+  <div id="groups"></div>
+</main>
+<footer>Source repositories remain on <a href="https://github.com/PHC1125">github.com/PHC1125</a>. This page does not check whether each site still returns a successful response.</footer>
+<script>
+const DATA = [{"name": "astro-catan", "desc": "Astro Catan — Class Activity Flow: A project-based learning simulation for the Mars Economy", "pages": "https://phc1125.github.io/astro-catan/", "repo": "https://github.com/PHC1125/astro-catan", "group": "Games and simulations", "status": "built", "source": "main/"}, {"name": "Classroom-MW550-3D", "desc": "", "pages": "https://phc1125.github.io/Classroom-MW550-3D/", "repo": "https://github.com/PHC1125/Classroom-MW550-3D", "group": "Games and simulations", "status": "built", "source": "gh-pages/"}, {"name": "drawcards", "desc": "", "pages": "https://phc1125.github.io/drawcards/", "repo": "https://github.com/PHC1125/drawcards", "group": "Games and simulations", "status": "built", "source": "main/"}, {"name": "gamifythesystem", "desc": "", "pages": "https://phc1125.github.io/gamifythesystem/", "repo": "https://github.com/PHC1125/gamifythesystem", "group": "Games and simulations", "status": "built", "source": "main/"}, {"name": "gasmapsim", "desc": "", "pages": "https://phc1125.github.io/gasmapsim/", "repo": "https://github.com/PHC1125/gasmapsim", "group": "Games and simulations", "status": "built", "source": "main/"}, {"name": "hauzi-dazi", "desc": "Hauzi Dazi - Monkeytype-inspired Putonghua Pinyin typing practice app", "pages": "https://phc1125.github.io/hauzi-dazi/", "repo": "https://github.com/PHC1125/hauzi-dazi", "group": "Games and simulations", "status": "built", "source": "main/"}, {"name": "MisconNetwork", "desc": "Misconception Network of Great Scientists — interactive visualisations of historical plant nutrition theories", "pages": "https://phc1125.github.io/MisconNetwork/", "repo": "https://github.com/PHC1125/MisconNetwork", "group": "Games and simulations", "status": "built", "source": "main/"}, {"name": "MissconNetwork", "desc": "", "pages": "https://phc1125.github.io/MissconNetwork/", "repo": "https://github.com/PHC1125/MissconNetwork", "group": "Games and simulations", "status": "built", "source": "main/"}, {"name": "Moon-Game", "desc": "", "pages": "https://phc1125.github.io/Moon-Game/", "repo": "https://github.com/PHC1125/Moon-Game", "group": "Games and simulations", "status": "enabled", "source": "main/"}, {"name": "MoonIncidentGenerator", "desc": "", "pages": "https://phc1125.github.io/MoonIncidentGenerator/", "repo": "https://github.com/PHC1125/MoonIncidentGenerator", "group": "Games and simulations", "status": "built", "source": "main/"}, {"name": "MoonStatusMonitor", "desc": "", "pages": "https://phc1125.github.io/MoonStatusMonitor/", "repo": "https://github.com/PHC1125/MoonStatusMonitor", "group": "Games and simulations", "status": "built", "source": "main/"}, {"name": "PhotosynthesisSim", "desc": "", "pages": "https://phc1125.github.io/PhotosynthesisSim/", "repo": "https://github.com/PHC1125/PhotosynthesisSim", "group": "Games and simulations", "status": "built", "source": "main/"}, {"name": "sky-republic-settlement-on-mars", "desc": "Interactive 3D Cycles-baked board game viewer for Sky Republic - Settlement on Mars", "pages": "https://phc1125.github.io/sky-republic-settlement-on-mars/", "repo": "https://github.com/PHC1125/sky-republic-settlement-on-mars", "group": "Games and simulations", "status": "built", "source": "main/"}, {"name": "SurvivalOnTheMoon", "desc": "Web version of the \"\"Survival on the Moon\" activity by NASA", "pages": "https://phc1125.github.io/SurvivalOnTheMoon/", "repo": "https://github.com/PHC1125/SurvivalOnTheMoon", "group": "Games and simulations", "status": "built", "source": "main/"}, {"name": "yinhuweatherstationwebinterfacesim", "desc": "", "pages": "https://phc1125.github.io/yinhuweatherstationwebinterfacesim/", "repo": "https://github.com/PHC1125/yinhuweatherstationwebinterfacesim", "group": "Games and simulations", "status": "built", "source": "main/"}, {"name": "AAAParser", "desc": "", "pages": "https://phc1125.github.io/AAAParser/", "repo": "https://github.com/PHC1125/AAAParser", "group": "Other", "status": "built", "source": "main/"}, {"name": "AIDiscuss", "desc": "", "pages": "https://phc1125.github.io/AIDiscuss/", "repo": "https://github.com/PHC1125/AIDiscuss", "group": "Other", "status": "built", "source": "main/"}, {"name": "Bio-Concrete", "desc": "", "pages": "https://phc1125.github.io/Bio-Concrete/", "repo": "https://github.com/PHC1125/Bio-Concrete", "group": "Other", "status": "built", "source": "main/"}, {"name": "BioConcrete", "desc": "", "pages": "https://phc1125.github.io/BioConcrete/", "repo": "https://github.com/PHC1125/BioConcrete", "group": "Other", "status": "built", "source": "main/"}, {"name": "Bridge", "desc": "", "pages": "https://phc1125.github.io/Bridge/", "repo": "https://github.com/PHC1125/Bridge", "group": "Other", "status": "built", "source": "main/"}, {"name": "Bus23Time", "desc": "", "pages": "https://phc1125.github.io/Bus23Time/", "repo": "https://github.com/PHC1125/Bus23Time", "group": "Other", "status": "built", "source": "main/"}, {"name": "CaraCounter", "desc": "", "pages": "https://phc1125.github.io/CaraCounter/", "repo": "https://github.com/PHC1125/CaraCounter", "group": "Other", "status": "built", "source": "main/"}, {"name": "CharByCharTextEffect", "desc": "", "pages": "https://phc1125.github.io/CharByCharTextEffect/", "repo": "https://github.com/PHC1125/CharByCharTextEffect", "group": "Other", "status": "built", "source": "main/"}, {"name": "CliptoWatermarkRemover", "desc": "", "pages": "https://phc1125.github.io/CliptoWatermarkRemover/", "repo": "https://github.com/PHC1125/CliptoWatermarkRemover", "group": "Other", "status": "built", "source": "main/"}, {"name": "CoffeeVoucher", "desc": "", "pages": "https://phc1125.github.io/CoffeeVoucher/", "repo": "https://github.com/PHC1125/CoffeeVoucher", "group": "Other", "status": "built", "source": "main/"}, {"name": "CreativityDownloads", "desc": "", "pages": "https://phc1125.github.io/CreativityDownloads/", "repo": "https://github.com/PHC1125/CreativityDownloads", "group": "Other", "status": "built", "source": "main/"}, {"name": "E2IMetaverse", "desc": "", "pages": "https://phc1125.github.io/E2IMetaverse/", "repo": "https://github.com/PHC1125/E2IMetaverse", "group": "Other", "status": "built", "source": "main/"}, {"name": "Eddie", "desc": "", "pages": "https://phc1125.github.io/Eddie/", "repo": "https://github.com/PHC1125/Eddie", "group": "Other", "status": "built", "source": "main/"}, {"name": "EMGSensor", "desc": "", "pages": "https://phc1125.github.io/EMGSensor/", "repo": "https://github.com/PHC1125/EMGSensor", "group": "Other", "status": "built", "source": "main/"}, {"name": "FYLASM4", "desc": "", "pages": "https://phc1125.github.io/FYLASM4/", "repo": "https://github.com/PHC1125/FYLASM4", "group": "Other", "status": "built", "source": "main/"}, {"name": "htmltosheets", "desc": "", "pages": "https://phc1125.github.io/htmltosheets/", "repo": "https://github.com/PHC1125/htmltosheets", "group": "Other", "status": "built", "source": "main/"}, {"name": "IATTest2", "desc": "", "pages": "https://phc1125.github.io/IATTest2/", "repo": "https://github.com/PHC1125/IATTest2", "group": "Other", "status": "built", "source": "main/"}, {"name": "IceCreamHistory", "desc": "", "pages": "https://phc1125.github.io/IceCreamHistory/", "repo": "https://github.com/PHC1125/IceCreamHistory", "group": "Other", "status": "built", "source": "main/"}, {"name": "ImageViewer", "desc": "", "pages": "https://phc1125.github.io/ImageViewer/", "repo": "https://github.com/PHC1125/ImageViewer", "group": "Other", "status": "built", "source": "main/"}, {"name": "ImplicitAssociationTest", "desc": "", "pages": "https://phc1125.github.io/ImplicitAssociationTest/", "repo": "https://github.com/PHC1125/ImplicitAssociationTest", "group": "Other", "status": "built", "source": "main/"}, {"name": "Ingen", "desc": "text", "pages": "https://phc1125.github.io/Ingen/", "repo": "https://github.com/PHC1125/Ingen", "group": "Other", "status": "built", "source": "main/"}, {"name": "ingenlab", "desc": "", "pages": "https://phc1125.github.io/ingenlab/", "repo": "https://github.com/PHC1125/ingenlab", "group": "Other", "status": "built", "source": "main/"}, {"name": "kuai-kuai-render", "desc": "VS Code extension interactive display of a 3D 乖乖 (Kuai Kuai) render", "pages": "https://phc1125.github.io/kuai-kuai-render/", "repo": "https://github.com/PHC1125/kuai-kuai-render", "group": "Other", "status": "enabled", "source": "main/"}, {"name": "Lab-grownCoffee", "desc": "", "pages": "https://phc1125.github.io/Lab-grownCoffee/", "repo": "https://github.com/PHC1125/Lab-grownCoffee", "group": "Other", "status": "built", "source": "main/"}, {"name": "pdf2markdown", "desc": "", "pages": "https://phc1125.github.io/pdf2markdown/", "repo": "https://github.com/PHC1125/pdf2markdown", "group": "Other", "status": "built", "source": "main/"}, {"name": "PressureMeter", "desc": "", "pages": "https://phc1125.github.io/PressureMeter/", "repo": "https://github.com/PHC1125/PressureMeter", "group": "Other", "status": "built", "source": "main/"}, {"name": "quicknotesENA", "desc": "", "pages": "https://phc1125.github.io/quicknotesENA/", "repo": "https://github.com/PHC1125/quicknotesENA", "group": "Other", "status": "built", "source": "main/"}, {"name": "RemoteAssociationScore", "desc": "Remote Association Score Calculator", "pages": "https://phc1125.github.io/RemoteAssociationScore/", "repo": "https://github.com/PHC1125/RemoteAssociationScore", "group": "Other", "status": "built", "source": "main/"}, {"name": "STEMCATS", "desc": "", "pages": "https://phc1125.github.io/STEMCATS/", "repo": "https://github.com/PHC1125/STEMCATS", "group": "Other", "status": "built", "source": "main/"}, {"name": "STEMCATSEMG", "desc": "", "pages": "https://phc1125.github.io/STEMCATSEMG/", "repo": "https://github.com/PHC1125/STEMCATSEMG", "group": "Other", "status": "built", "source": "main/"}, {"name": "STEMCATSPortal", "desc": "", "pages": "https://phc1125.github.io/STEMCATSPortal/", "repo": "https://github.com/PHC1125/STEMCATSPortal", "group": "Other", "status": "built", "source": "main/"}, {"name": "STEMExplorerCompanion", "desc": "", "pages": "https://phc1125.github.io/STEMExplorerCompanion/", "repo": "https://github.com/PHC1125/STEMExplorerCompanion", "group": "Other", "status": "built", "source": "main/"}, {"name": "Test", "desc": "", "pages": "https://phc1125.github.io/Test/", "repo": "https://github.com/PHC1125/Test", "group": "Other", "status": "built", "source": "main/"}, {"name": "WebDeploy", "desc": "", "pages": "https://phc1125.github.io/WebDeploy/", "repo": "https://github.com/PHC1125/WebDeploy", "group": "Other", "status": "built", "source": "main/"}, {"name": "WebsiteDeployment", "desc": "", "pages": "https://phc1125.github.io/WebsiteDeployment/", "repo": "https://github.com/PHC1125/WebsiteDeployment", "group": "Other", "status": "built", "source": "main/"}, {"name": "8860202526Download", "desc": "", "pages": "https://phc1125.github.io/8860202526Download/", "repo": "https://github.com/PHC1125/8860202526Download", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "8860AIToolSummary", "desc": "", "pages": "https://phc1125.github.io/8860AIToolSummary/", "repo": "https://github.com/PHC1125/8860AIToolSummary", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "8860Asm1", "desc": "", "pages": "https://phc1125.github.io/8860Asm1/", "repo": "https://github.com/PHC1125/8860Asm1", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "8860Mid-AutumnInterviewStimulus", "desc": "What happened in Class 2: Learning without Teaching - floating media gallery", "pages": "https://phc1125.github.io/8860Mid-AutumnInterviewStimulus/", "repo": "https://github.com/PHC1125/8860Mid-AutumnInterviewStimulus", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "8860WebsiteDeploy", "desc": "", "pages": "https://phc1125.github.io/8860WebsiteDeploy/", "repo": "https://github.com/PHC1125/8860WebsiteDeploy", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "arduino101", "desc": "", "pages": "https://phc1125.github.io/arduino101/", "repo": "https://github.com/PHC1125/arduino101", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "card-design-gallery", "desc": "MEDD 8860 Assignment 3: student card design gallery", "pages": "https://phc1125.github.io/card-design-gallery/", "repo": "https://github.com/PHC1125/card-design-gallery", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "ChenSiyi-haptic_lab_haptic_wearable_devices", "desc": "MEDD 8860 Assignment 2 multimodal presentation – archived copy", "pages": "https://phc1125.github.io/ChenSiyi-haptic_lab_haptic_wearable_devices/", "repo": "https://github.com/PHC1125/ChenSiyi-haptic_lab_haptic_wearable_devices", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "future-wave-drawing-system", "desc": "Future Wave Drawing System — CSTEM LAB, HKU", "pages": "https://phc1125.github.io/future-wave-drawing-system/", "repo": "https://github.com/PHC1125/future-wave-drawing-system", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "LinZiran-Parallel-Save", "desc": "MEDD 8860 Assignment 2 multimodal presentation – archived copy", "pages": "https://phc1125.github.io/LinZiran-Parallel-Save/", "repo": "https://github.com/PHC1125/LinZiran-Parallel-Save", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "MagicalWorldForChemistryLearning", "desc": "MEDD 8860 Group 5 Fina Project", "pages": "https://phc1125.github.io/MagicalWorldForChemistryLearning/", "repo": "https://github.com/PHC1125/MagicalWorldForChemistryLearning", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "selfmanagement-appinventor", "desc": "", "pages": "https://phc1125.github.io/selfmanagement-appinventor/", "repo": "https://github.com/PHC1125/selfmanagement-appinventor", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "SongMengqi-From_Brine_to_Battery", "desc": "MEDD 8860 Assignment 2 multimodal presentation – archived copy", "pages": "https://phc1125.github.io/SongMengqi-From_Brine_to_Battery/", "repo": "https://github.com/PHC1125/SongMengqi-From_Brine_to_Battery", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "storyboarding-with-ai", "desc": "Storyboarding with AI — MEd Capstone Project | HKU STEM Workshop", "pages": "https://phc1125.github.io/storyboarding-with-ai/", "repo": "https://github.com/PHC1125/storyboarding-with-ai", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "TheLitchiRoad", "desc": "MEDD 8860 Group 1 Final Project", "pages": "https://phc1125.github.io/TheLitchiRoad/", "repo": "https://github.com/PHC1125/TheLitchiRoad", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "VisualizingElectronicSystemsStimulus", "desc": "Visualizing Electronics Systems - The Card Game: endlessly shuffling embedded system card deck", "pages": "https://phc1125.github.io/VisualizingElectronicSystemsStimulus/", "repo": "https://github.com/PHC1125/VisualizingElectronicSystemsStimulus", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "WangQianhui-Sensory-Transmission-Lab", "desc": "MEDD 8860 Assignment 2 multimodal presentation – archived copy", "pages": "https://phc1125.github.io/WangQianhui-Sensory-Transmission-Lab/", "repo": "https://github.com/PHC1125/WangQianhui-Sensory-Transmission-Lab", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "XuJingyi-Immune-Detectives", "desc": "MEDD 8860 Assignment 2 multimodal presentation – archived copy", "pages": "https://phc1125.github.io/XuJingyi-Immune-Detectives/", "repo": "https://github.com/PHC1125/XuJingyi-Immune-Detectives", "group": "Teaching", "status": "built", "source": "main/"}, {"name": "UnityOfScience-BirdlikeBreathing", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-BirdlikeBreathing/", "repo": "https://github.com/PHC1125/UnityOfScience-BirdlikeBreathing", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-CompactModels", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-CompactModels/", "repo": "https://github.com/PHC1125/UnityOfScience-CompactModels", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-FiniteSpeedOfLight", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-FiniteSpeedOfLight/", "repo": "https://github.com/PHC1125/UnityOfScience-FiniteSpeedOfLight", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-FossilsAreRare", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-FossilsAreRare/", "repo": "https://github.com/PHC1125/UnityOfScience-FossilsAreRare", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-HubbleRedshift", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-HubbleRedshift/", "repo": "https://github.com/PHC1125/UnityOfScience-HubbleRedshift", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-Index", "desc": "Index of Unity of Science idea pages", "pages": "https://phc1125.github.io/UnityOfScience-Index/", "repo": "https://github.com/PHC1125/UnityOfScience-Index", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-JupiterMoons", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-JupiterMoons/", "repo": "https://github.com/PHC1125/UnityOfScience-JupiterMoons", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-LadderErrorScales", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-LadderErrorScales/", "repo": "https://github.com/PHC1125/UnityOfScience-LadderErrorScales", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-LargestLandAnimals", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-LargestLandAnimals/", "repo": "https://github.com/PHC1125/UnityOfScience-LargestLandAnimals", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-LeavittCepheids", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-LeavittCepheids/", "repo": "https://github.com/PHC1125/UnityOfScience-LeavittCepheids", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-MixedEvidence", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-MixedEvidence/", "repo": "https://github.com/PHC1125/UnityOfScience-MixedEvidence", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-MoonAndRadar", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-MoonAndRadar/", "repo": "https://github.com/PHC1125/UnityOfScience-MoonAndRadar", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-NamingDinosaurs", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-NamingDinosaurs/", "repo": "https://github.com/PHC1125/UnityOfScience-NamingDinosaurs", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-NatureRepeatability", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-NatureRepeatability/", "repo": "https://github.com/PHC1125/UnityOfScience-NatureRepeatability", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-ProbingQuestions", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-ProbingQuestions/", "repo": "https://github.com/PHC1125/UnityOfScience-ProbingQuestions", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-SauropodQuestions", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-SauropodQuestions/", "repo": "https://github.com/PHC1125/UnityOfScience-SauropodQuestions", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-ShellsOnMountains", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-ShellsOnMountains/", "repo": "https://github.com/PHC1125/UnityOfScience-ShellsOnMountains", "group": "Unity of Science", "status": "built", "source": "main/"}, {"name": "UnityOfScience-StellarParallax", "desc": "Unity of Science idea page", "pages": "https://phc1125.github.io/UnityOfScience-StellarParallax/", "repo": "https://github.com/PHC1125/UnityOfScience-StellarParallax", "group": "Unity of Science", "status": "built", "source": "main/"}];
+const order = ["Teaching", "Unity of Science", "Games and simulations", "Other"];
+const filters = ["All", ...order];
+let active = "All";
+const q = document.getElementById("q");
+const filtersEl = document.getElementById("filters");
+const groupsEl = document.getElementById("groups");
+const countEl = document.getElementById("count");
+const emptyEl = document.getElementById("empty");
+
+filters.forEach((name) => {
+  const b = document.createElement("button");
+  b.className = "chip";
+  b.type = "button";
+  b.textContent = name === "All" ? `All (${DATA.length})` : name;
+  b.setAttribute("aria-pressed", name === active ? "true" : "false");
+  b.addEventListener("click", () => {
+    active = name;
+    [...filtersEl.children].forEach((c) => c.setAttribute("aria-pressed", c === b ? "true" : "false"));
+    render();
+  });
+  filtersEl.appendChild(b);
+});
+
+function match(item) {
+  const text = (item.name + " " + item.desc + " " + item.group).toLowerCase();
+  const query = q.value.trim().toLowerCase();
+  if (query && !text.includes(query)) return false;
+  if (active !== "All" && item.group !== active) return false;
+  return true;
+}
+
+function render() {
+  const shown = DATA.filter(match);
+  countEl.textContent = shown.length + " shown";
+  groupsEl.innerHTML = "";
+  emptyEl.style.display = shown.length ? "none" : "block";
+  for (const group of order) {
+    const rows = shown.filter((i) => i.group === group);
+    if (!rows.length) continue;
+    const section = document.createElement("section");
+    const h = document.createElement("h2");
+    h.textContent = group + " · " + rows.length;
+    section.appendChild(h);
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    rows.forEach((item) => {
+      const card = document.createElement("article");
+      const title = document.createElement("h3");
+      title.textContent = item.name;
+      card.appendChild(title);
+      if (item.status !== "built") {
+        const flag = document.createElement("span");
+        flag.className = "flag";
+        flag.textContent = "Enabled, no build status";
+        card.appendChild(flag);
+      }
+      const p = document.createElement("p");
+      p.textContent = item.desc || "No repository description.";
+      card.appendChild(p);
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      const a = document.createElement("a");
+      a.href = item.pages;
+      a.textContent = "Open site";
+      const r = document.createElement("a");
+      r.href = item.repo;
+      r.textContent = "Repository";
+      meta.append(a, r);
+      card.appendChild(meta);
+      grid.appendChild(card);
+    });
+    section.appendChild(grid);
+    groupsEl.appendChild(section);
+  }
+}
+q.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
